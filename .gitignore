@@ -1,0 +1,17 @@
+# Python virtual environment (each person creates their own)
+.venv/
+venv/
+
+# Data files (downloaded and created by the notebooks, not stored in Git)
+data/
+
+# Trained models (can be recreated by running the notebooks)
+models/
+
+# Python and Jupyter temporary files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Mac system files
+.DS_Store
