@@ -1,0 +1,18 @@
+{
+  "scratch": {
+    "test_bleu": 36.32,
+    "test_chrf": 57.37,
+    "parameters": 8609600,
+    "best_epoch": 20,
+    "val_chrf_at_best": 57.02,
+    "train_minutes": 7.2
+  },
+  "baseline": {
+    "test_bleu": 37.22,
+    "test_chrf": 58.81,
+    "parameters": 8610624,
+    "best_epoch": 18,
+    "val_chrf_at_best": 58.44,
+    "train_minutes": 7.7
+  }
+}

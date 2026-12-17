@@ -2,8 +2,10 @@
 .venv/
 venv/
 
-# Data files (downloaded and created by the notebooks, not stored in Git)
-data/
+# Created data (re-created by notebooks 02 and 03, not stored in Git).
+# The raw file data/raw/fin.txt IS stored (CC BY 2.0 FR, credited in the README).
+data/clean/
+data/tokenizers/
 
 # Trained models (can be recreated by running the notebooks)
 models/

@@ -1,0 +1,133 @@
+[
+ {
+  "english": "tom and mary both looked at john .",
+  "model": "tom ja mari katsoivat molemmat jonia .",
+  "correct_answers": [
+   "tom ja mary molemmat katsoivat johnia ."
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "tom has never been rude to me .",
+  "model": "tom ei ole koskaan ollut minulle töykeä .",
+  "correct_answers": [
+   "tomi ei ole koskaan ollut töykeä minua kohtaan ."
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "do you have a lighter ?",
+  "model": "onko sinulla valolaisenlainen ?",
+  "correct_answers": [
+   "onko sinulla tulta ?",
+   "onko sinulla tupakansytytintä ?",
+   "onko sulla sytkäriä ?"
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "it was a new experience for tom .",
+  "model": "se oli uusi kokemus tomille .",
+  "correct_answers": [
+   "se oli uusi kokemus tomille ."
+  ],
+  "exact_match": true
+ },
+ {
+  "english": "what are you doing that for ?",
+  "model": "mitä sinä teet sen ?",
+  "correct_answers": [
+   "mitä varten teet noin ?",
+   "mitä varten teet tämän ?",
+   "mistä syystä teet tämän ?",
+   "mistä syystä teet noin ?",
+   "mitä varten teette tämän ?",
+   "mitä varten teette noin ?",
+   "mistä syystä teette noin ?",
+   "mistä syystä teette tämän ?"
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "we ' ll attack at sunrise .",
+  "model": "hyökämme auringonauringonlaskun .",
+  "correct_answers": [
+   "hyökkäämme auringon noustessa .",
+   "hyökkäämme auringonnousun aikaan ."
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "tom doesn ' t watch tv .",
+  "model": "tom ei katso televisiota .",
+  "correct_answers": [
+   "tom ei katso tv : tä ."
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "rutherford hayes was born in ohio in 1822 .",
+  "model": "aforidan syntyi 22 : 30 .",
+  "correct_answers": [
+   "rutherford hayes syntyi ohiossa vuonna tuhatkahdeksansataakaksikymmentäkaksi ."
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "tom wasn ' t able to get the electric can opener to work .",
+  "model": "tom ei pystynyt tulemaan sähkösähkösähkölle .",
+  "correct_answers": [
+   "tom ei pystynyt saamaan sähköllä toimivaa tölkinavaajaa toimimaan ."
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "they ' re both grinning .",
+  "model": "he ovat molemmat viristeisia .",
+  "correct_answers": [
+   "he molemmat virnistelevät ."
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "i want to know why you don ' t like tom .",
+  "model": "haluan tietää miksi et pidä tomista .",
+  "correct_answers": [
+   "haluan tietää mikset pidä tomista ."
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "we talked .",
+  "model": "me puhuimme .",
+  "correct_answers": [
+   "me puhuimme ."
+  ],
+  "exact_match": true
+ },
+ {
+  "english": "i am not a morning person .",
+  "model": "en ole aamuihminen .",
+  "correct_answers": [
+   "en ole aamuihminen .",
+   "en ole aamuvirkku ."
+  ],
+  "exact_match": true
+ },
+ {
+  "english": "my father goes to work by bike .",
+  "model": "isäni käy töihin polkupyörällä .",
+  "correct_answers": [
+   "isäni menee töihin pyörällä ."
+  ],
+  "exact_match": false
+ },
+ {
+  "english": "i am smart .",
+  "model": "olen älykäs .",
+  "correct_answers": [
+   "olen älykäs ."
+  ],
+  "exact_match": true
+ }
+]
