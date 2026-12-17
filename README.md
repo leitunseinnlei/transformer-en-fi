@@ -8,14 +8,23 @@ The model is built only from `nn.Linear`, `nn.Embedding`, `nn.LayerNorm` and `nn
 
 ## Results at a glance
 
-*To be filled in after training (see `results/test_scores.json`).*
+Test set: 2,347 English sentences never used during training, scored against **all** their correct Finnish translations.
 
 | Test set | From scratch | `nn.Transformer` |
 |---|---|---|
-| BLEU | – | – |
-| chrF | – | – |
-| Parameters | – | – |
-| Training time | – | – |
+| **chrF** | **57.23** | 58.81 |
+| BLEU | 35.96 | 37.22 |
+| Parameters | 8,609,600 | 8,610,624 |
+| Best epoch (by validation chrF) | 19 of 20 | 18 of 20 |
+| Training time (Kaggle GPU) | 7.6 min | 8.0 min |
+
+**The from-scratch model lands within 1.6 chrF points of PyTorch's built-in `nn.Transformer`**, trained with the same data, size, settings and seed. That confirms the hand-written attention, masks and layers work correctly. Test scores closely match the validation scores (56.93 → 57.23 and 58.44 → 58.81), so the result carries over to new sentences.
+
+Two likely reasons for the small gap, not measured: `nn.Transformer` adds a final LayerNorm after the encoder and after the decoder (the 1,024 extra parameters), and it stores Q, K and V in one combined matrix, so the same Xavier rule gives it smaller starting weights.
+
+![Training curves](results/training_curves.png)
+
+**Reading the numbers honestly:** scores are calculated on the cleaned text (lowercase, punctuation split off), so they are comparable inside this project, not with published translation scores. The sentences are short, everyday Tatoeba sentences, which are much easier than news text.
 
 ---
 
@@ -68,6 +77,36 @@ Key findings from the exploration:
 
 ---
 
+## What the attention shows
+
+For each Finnish piece the model writes (rows), the picture shows which English pieces it looked at (columns), from the last decoder layer averaged over the 4 heads.
+
+![Attention: i am in the house](results/attention_1.png)
+
+- **talossa** looks at **in + the + house** together: three English words become one Finnish word.
+- In *"tom is sitting in the car ." → "tom istuu autossa ."*, **istuu** looks at **is + sitting**, and **autossa** at **in + the + car**.
+- In *"we don ' t have time ." → "meillä ei ole aikaa ."*, the Finnish negative word **ei** looks at the **t** piece of "don ' t".
+
+The attention groups several English words into one Finnish word, instead of following a straight diagonal. That is the paper's mechanism, made visible for Finnish.
+
+---
+
+## Error analysis
+
+15 random test sentences: **4 exactly correct**. The rest fall into five groups:
+
+| Type | Example | What happened |
+|---|---|---|
+| Correct, but scored as partly wrong | *miksi et* vs answer *mikset*; *puhuimme* vs *me puhuimme* | Both are correct Finnish; the answers cannot list every valid wording |
+| Wrong word ending | *epäkohteliaa* instead of *epäkohtelias* | Right word, wrong ending; chrF gives partial credit |
+| Made-up words for rare words | lighter → *valojampaa* | Rare word built from subword pieces into a non-word (it starts with *valo*, "light") |
+| Rare names and numbers | "rutherford hayes ... ohio" → *forgafia ...* | Unseen names get garbled |
+| Long sentences | "...electric can opener..." → *saamaan sähköä* | Part of the meaning dropped; sometimes words repeat |
+
+The model also writes **mari** for "mary" and **joni** for "john": Tatoeba's Finnish translators often turn English names into Finnish ones, and the model learned that habit from the data.
+
+---
+
 ## Project structure
 
 ```
@@ -77,8 +116,9 @@ transformer-en-fi/
 │   ├── 02_data_cleaning.ipynb
 │   ├── 03_bpe_tokenizer.ipynb
 │   ├── 04_model.ipynb
-│   ├── 05_training.ipynb        ← run on Kaggle with a GPU
-│   └── 06_evaluation.ipynb
+│   ├── 05_training.ipynb
+│   ├── 06_evaluation.ipynb
+│   └── kaggle_training.ipynb    ← self-contained version for Kaggle (GPU)
 ├── src/
 │   ├── paths.py       ← folders and device (works on Kaggle and on a Mac)
 │   ├── clean.py       ← normalize, filter, split
@@ -89,6 +129,8 @@ transformer-en-fi/
 │   ├── train.py       ← training loop, learning-rate schedule
 │   ├── translate.py   ← greedy decoding, attention pictures
 │   └── metrics.py     ← BLEU and chrF from scratch, several references
+├── data/
+│   └── raw/fin.txt    ← the raw Tatoeba English–Finnish pairs
 ├── results/           ← charts and result tables
 ├── requirements.txt
 └── README.md
@@ -104,13 +146,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
-Put `fin.txt` in `data/raw/`, then run the notebooks in order.
+The raw data is included in `data/raw/fin.txt`. Run the notebooks in order; notebooks 02 and 03 create `data/clean/` and `data/tokenizers/`.
 
-**On Kaggle (for training):**
-1. Push this repository to GitHub (public), so Kaggle can copy the code.
-2. Create a Kaggle notebook, upload `05_training.ipynb`, and add the *Bilingual Sentence Pairs* dataset as input.
-3. Settings: **Accelerator → GPU**, **Internet → On**.
-4. *Save Version → Save & Run All*, then download `models/`, `data/` and `results/` from the Output panel into the project folder.
+**On Kaggle (for training with a GPU):**
+1. Create a Kaggle notebook and choose *File → Import Notebook* → `notebooks/kaggle_training.ipynb`. It contains all the project code, so it does not need GitHub.
+2. Add the *Bilingual Sentence Pairs* dataset as input, and set **Accelerator → GPU**.
+3. *Save Version → Save & Run All*. Training both models takes about 16 minutes.
+4. Download `models/`, `data/` and `results/` from the Output panel into the project folder.
 
 ---
 
@@ -119,4 +161,3 @@ Put `fin.txt` in `data/raw/`, then run the notebooks in order.
 - Vaswani, A., et al. (2017). *Attention Is All You Need.* NeurIPS 2017. https://arxiv.org/abs/1706.03762
 - Papineni, K., et al. (2002). *BLEU: a Method for Automatic Evaluation of Machine Translation.* ACL 2002.
 - Popović, M. (2015). *chrF: character n-gram F-score for automatic MT evaluation.* WMT 2015.
-- Project structure inspired by [Arkar-MyintMyat/Transformer_Basic](https://github.com/Arkar-MyintMyat/Transformer_Basic) (English → Burmese).
